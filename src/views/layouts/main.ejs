@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <%- include('../partials/header', { title: title }) %>
+  </head>
+  <body>
+    <%- include('../partials/navigation', { currentPath: currentPath }) %>
+
+    <main>
+      <%- include('../pages/' + page) %>
+    </main>
+
+    <%- include('../partials/footer') %>
+  </body>
+</html>

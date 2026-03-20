@@ -1,0 +1,175 @@
+<%
+  const isDevelopmentService = ['software-engineering', 'web-mobile-solutions'].includes(service.slug);
+  const firstTrackTitle = isDevelopmentService ? 'Front-end development' : 'Business enablement track';
+  const firstTrackDesc = isDevelopmentService
+    ? 'Progettiamo e sviluppiamo interfacce web chiare, veloci e orientate ai risultati di business.'
+    : 'Traduciamo obiettivi operativi in flussi digitali semplici, tracciabili e facilmente adottabili dal team.';
+  const firstTrackGroups = isDevelopmentService
+    ? [
+      { title: 'Linguaggi', items: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript'] },
+      { title: 'Framework', items: ['React', 'Vue', 'Angular', 'Bootstrap'] }
+    ]
+    : [
+      { title: 'Attivita', items: ['Analisi processi', 'Mappatura requisiti', 'KPI operativi', 'Priorita roadmap'] },
+      { title: 'Output', items: ['Blueprint funzionale', 'Piano rilasci', 'Backlog iniziative', 'Matrice impatti'] }
+    ];
+  const secondTrackTitle = isDevelopmentService ? 'Back-end development' : 'Technology delivery track';
+  const secondTrackDesc = isDevelopmentService
+    ? 'Costruiamo la logica applicativa e le integrazioni necessarie per garantire solidita, performance e crescita.'
+    : 'Implementiamo la soluzione tecnica con integrazioni, automazioni e controllo qualita in ogni fase.';
+  const secondTrackGroups = isDevelopmentService
+    ? [
+      { title: 'Linguaggi', items: ['Node.js', 'Python', 'Java', '.NET'] },
+      { title: 'Componenti', items: ['API REST', 'Database layer', 'Event workflow', 'Monitoring'] }
+    ]
+    : [
+      { title: 'Componenti', items: ['Integration layer', 'Data pipeline', 'Automation workflow', 'Quality controls'] },
+      { title: 'Operation', items: ['Release governance', 'Performance check', 'Runbook operativo', 'Supporto continuo'] }
+    ];
+%>
+
+<section class="service-detail-hero">
+  <div class="container">
+    <div class="service-detail-hero__visual reveal">
+      <div class="service-detail-hero__overlay"></div>
+      <div class="service-detail-hero__content">
+        <p class="small text-uppercase mb-2">Servizi</p>
+        <h1 class="fw-bold mb-0"><%= service.title %></h1>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 service-process">
+  <div class="container">
+    <div class="text-center mb-4 reveal">
+      <h2 class="fw-bold mb-2" style="font-size: clamp(1.7rem, 3.8vw, 2.7rem)">Come possiamo supportarti</h2>
+      <p class="mb-0 mx-auto" style="max-width:780px">
+        Attraverso un metodo strutturato accompagniamo ogni progetto dalla definizione iniziale alla crescita continua.
+      </p>
+    </div>
+
+    <div class="row g-3 mb-5">
+      <div class="col-md-6 reveal">
+        <article class="service-step h-100 p-4">
+          <div class="d-flex align-items-center gap-3">
+            <span class="service-step__index">1</span>
+            <h3 class="h5 fw-bold mb-0">Analisi funzionale</h3>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-6 reveal">
+        <article class="service-step h-100 p-4">
+          <div class="d-flex align-items-center gap-3">
+            <span class="service-step__index">2</span>
+            <h3 class="h5 fw-bold mb-0">Quotazione</h3>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-6 reveal">
+        <article class="service-step h-100 p-4">
+          <div class="d-flex align-items-center gap-3">
+            <span class="service-step__index">3</span>
+            <h3 class="h5 fw-bold mb-0">Comunicazione del preventivo</h3>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-6 reveal">
+        <article class="service-step h-100 p-4">
+          <div class="d-flex align-items-center gap-3">
+            <span class="service-step__index">4</span>
+            <h3 class="h5 fw-bold mb-0">Sviluppo soluzione ad hoc</h3>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-6 reveal">
+        <article class="service-step h-100 p-4">
+          <div class="d-flex align-items-center gap-3">
+            <span class="service-step__index">5</span>
+            <h3 class="h5 fw-bold mb-0">Test e deployment</h3>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-6 reveal">
+        <article class="service-step h-100 p-4">
+          <div class="d-flex align-items-center gap-3">
+            <span class="service-step__index">6</span>
+            <h3 class="h5 fw-bold mb-0">Manutenzione e assistenza</h3>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5 align-items-center mb-5">
+      <div class="col-lg-6 reveal">
+        <h2 class="fw-bold mb-3"><%= firstTrackTitle %></h2>
+        <p class="mb-4"><%= firstTrackDesc %></p>
+        <% firstTrackGroups.forEach((group) => { %>
+          <h3 class="h6 fw-bold text-uppercase mt-4 mb-3"><%= group.title %></h3>
+          <div class="row row-cols-1 row-cols-sm-2 g-3">
+            <% group.items.forEach((item) => { %>
+              <div class="col">
+                <div class="service-tech-item">
+                  <span class="service-tech-item__dot"></span>
+                  <span><%= item %></span>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% }) %>
+      </div>
+      <div class="col-lg-6 reveal">
+        <div class="service-media service-media--code"></div>
+      </div>
+    </div>
+
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 reveal order-lg-1 order-2">
+        <div class="service-media service-media--ops"></div>
+      </div>
+      <div class="col-lg-6 reveal order-lg-2 order-1">
+        <h2 class="fw-bold mb-3"><%= secondTrackTitle %></h2>
+        <p class="mb-4"><%= secondTrackDesc %></p>
+        <% secondTrackGroups.forEach((group) => { %>
+          <h3 class="h6 fw-bold text-uppercase mt-4 mb-3"><%= group.title %></h3>
+          <div class="row row-cols-1 row-cols-sm-2 g-3">
+            <% group.items.forEach((item) => { %>
+              <div class="col">
+                <div class="service-tech-item">
+                  <span class="service-tech-item__dot"></span>
+                  <span><%= item %></span>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container position-relative">
+    <div class="service-cta-dots"></div>
+    <div class="service-cta">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-4 reveal">
+          <div class="service-cta__images">
+            <div class="service-media service-media--team"></div>
+            <div class="service-media service-media--mini"></div>
+          </div>
+        </div>
+        <div class="col-lg-8 reveal text-white">
+          <h2 class="fw-bold mb-3" style="font-size: clamp(1.5rem, 3.2vw, 2.5rem)">Vuoi approfondire questo servizio?</h2>
+          <p class="mb-4 opacity-75" style="max-width:640px"><%= service.outcome %></p>
+          <a href="/contact" class="btn btn-light px-4">Parla con il team</a>
+          <a href="/services" class="btn btn-outline-white px-4 ms-2">Tutti i servizi</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

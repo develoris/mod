@@ -1,0 +1,51 @@
+<section class="page-hero py-5">
+  <div class="container">
+    <h1 class="fw-bold reveal">Technology services for every stage of digital growth.</h1>
+    <p class="mt-3 mb-0 reveal" style="max-width:760px">
+      We support organizations with modular IT services: from software engineering to cloud operations,
+      data platforms, system modernization, and digital commerce enablement.
+    </p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 mb-5">
+      <div class="col-lg-4 reveal">
+        <div class="service-pill h-100 p-4">
+          <h2 class="h5 mb-2">Discovery & Planning</h2>
+          <p class="mb-0">Technical assessment, priorities, and delivery roadmap aligned to business goals.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal">
+        <div class="service-pill h-100 p-4">
+          <h2 class="h5 mb-2">Build & Delivery</h2>
+          <p class="mb-0">Cross-functional execution with transparent milestones and iterative releases.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal">
+        <div class="service-pill h-100 p-4">
+          <h2 class="h5 mb-2">Operate & Improve</h2>
+          <p class="mb-0">Monitoring, optimization loops, and long-term support to sustain performance.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <% services.forEach((service, index) => { %>
+        <div class="col-md-6 col-xl-4 reveal">
+          <article class="service-card <%= index % 3 === 0 ? 'service-card--white' : index % 3 === 1 ? 'service-card--teal text-white' : 'service-card--dark text-white' %> h-100 p-4 d-flex flex-column">
+            <h2 class="h5"><%= service.title %></h2>
+            <p class="mb-3 <%= index % 3 === 0 ? '' : 'opacity-75' %>"><%= service.summary %></p>
+            <ul class="small mb-4 <%= index % 3 === 0 ? 'service-list' : 'service-list service-list--light' %>">
+              <% service.pillars.forEach((pillar) => { %>
+                <li><%= pillar %></li>
+              <% }) %>
+            </ul>
+            <a href="/services/<%= service.slug %>" class="btn <%= index % 3 === 0 ? 'btn-outline-teal' : 'btn-outline-white' %> btn-sm mt-auto align-self-start">Open detail</a>
+          </article>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
